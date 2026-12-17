@@ -1,10 +1,10 @@
 class DtaCliDev < Formula
   desc "DTA: inspect a running Android app's screen and network from the terminal or an agent (development channel)"
   homepage "https://github.com/yamsergey/dta"
-  url "https://github.com/yamsergey/homebrew-packages/releases/download/dta-cli-dev-0.10.0-SNAPSHOT.142/dta-cli-0.10.0-SNAPSHOT.142.tar.gz"
-  sha256 "769480fea935492476905944f6b70ef82869b2818f3bf431be4046c58a1e5a21"
+  url "https://github.com/yamsergey/homebrew-packages/releases/download/dta-cli-dev-0.10.0-SNAPSHOT.143/dta-cli-0.10.0-SNAPSHOT.143.tar.gz"
+  sha256 "5150be88a1a1aaca5cfe61487b698cf84d9d299f628a96185e554f89adca7943"
   license "Apache-2.0"
-  version "0.10.0-SNAPSHOT.142"
+  version "0.10.0-SNAPSHOT.143"
 
   depends_on "openjdk@21"
 
@@ -14,6 +14,6 @@ class DtaCliDev < Formula
   end
 
   test do
-    assert_match "dta 0.10.0-SNAPSHOT.142", shell_output("#{bin}/dta --version")
+    assert_match "dta 0.10.0-SNAPSHOT.143", shell_output("#{bin}/dta --version")
   end
 end
