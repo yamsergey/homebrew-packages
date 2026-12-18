@@ -1,19 +1,19 @@
 class DtaCli < Formula
-  desc "Development Tools for Android - CLI for project analysis, workspace generation, and device inspection"
+  desc "DTA: inspect a running Android app's screen and network from the terminal or an agent"
   homepage "https://github.com/yamsergey/dta"
-  url "https://github.com/yamsergey/homebrew-packages/releases/download/dta-cli-0.9.40/dta-cli-0.9.40.tar.gz"
-  sha256 "21042c2a664542fbee6630829f97c1a008308c337b393e2d87d2539e2fe5ed94"
+  url "https://github.com/yamsergey/homebrew-packages/releases/download/dta-cli-1.0.0/dta-cli-1.0.0.tar.gz"
+  sha256 "967439e65ea40a5cb0fb256165a79252200575f028fc61bf7bb6fc39792ab550"
   license "Apache-2.0"
-  version "0.9.40"
+  version "1.0.0"
 
   depends_on "openjdk@21"
 
   def install
     libexec.install Dir["*"]
-    bin.install_symlink libexec/"bin/dta-cli"
+    (bin/"dta").write_env_script libexec/"bin/dta", Language::Java.overridable_java_home_env("21")
   end
 
   test do
-    assert_match "dta-cli", shell_output("#{bin}/dta-cli --version")
+    assert_match "dta 1.0.0", shell_output("#{bin}/dta --version")
   end
 end
