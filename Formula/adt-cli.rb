@@ -6,6 +6,8 @@ class AdtCli < Formula
   license "Apache-2.0"
   version "0.9.40"
 
+  deprecate! date: "2026-12-30", because: "is the 0.9 name; install dta-cli instead"
+
   depends_on "openjdk@21"
 
   def install

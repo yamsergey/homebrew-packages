@@ -1,54 +1,38 @@
-# Homebrew Tap for Development Tools
+# Homebrew tap for DTA
 
-This is a Homebrew tap for installing Development Tools for Android (DTA).
+[DTA (Development Tools for Android)](https://github.com/yamsergey/dta) shows what a running Android app does: its screen as one View/Compose tree, its network traffic, data and runtime, from the terminal, Android Studio or a coding agent.
 
-## Installation
+## Install
 
 ```bash
-brew tap yamsergey/packages
-brew install dta-cli
+brew install yamsergey/packages/dta-cli
 ```
 
-## Available Formulae
+Needs Java 21 or newer (the formula installs it) and adb on `PATH` or `ANDROID_HOME`.
 
-| Formula | Description |
-|---------|-------------|
-| **dta-cli** | CLI for Android project analysis, workspace generation, and device inspection |
-| **adt-cli** | Legacy name for dta-cli (for backward compatibility) |
-
-## Usage
-
-After installation, you can use `dta-cli`:
+## Use
 
 ```bash
-# Generate workspace.json for Kotlin LSP
-dta-cli workspace /path/to/android/project --output workspace.json
-
-# Analyze project structure
-dta-cli resolve /path/to/android/project --workspace
-
-# Inspect device UI hierarchy
-dta-cli inspect layout --format json
-
-# Capture device screenshot
-dta-cli inspect screenshot -o screen.png
-
-# Start MCP server for AI assistants
-dta-cli mcp --project /path/to/android/project
-
-# Start web inspector
-dta-cli inspector
+cd path/to/your/android/project
+dta run                         # build the debug variant with DTA, install, launch, wait for "DTA connected"
+dta layout --text Pay           # the screen tree, filtered
+dta network list --status 4xx   # captured traffic
+dta mcp                         # stdio MCP server for coding agents
 ```
 
-## Requirements
+`dta --help` lists every command.
 
-- Java 21 or higher
-- Gradle 8.0+ (for analyzed projects)
-- ADB (for device inspection commands)
+Documentation: https://yamsergey.github.io/dta/
 
-## Updating
+## Formulae
+
+| Formula | What |
+|---|---|
+| **dta-cli** | The `dta` command, current release |
+| **adt-cli** | Deprecated: old 0.9 name. `brew uninstall adt-cli && brew install yamsergey/packages/dta-cli` |
+
+## Update
 
 ```bash
-brew update
 brew upgrade dta-cli
 ```
